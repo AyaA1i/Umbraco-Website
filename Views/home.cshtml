@@ -1,0 +1,34 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    Layout = "master.cshtml";
+    var heroImages = Model.Value<IEnumerable<IPublishedContent>>("heroImage");
+}
+@if (heroImages?.Any() ?? false)
+{
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            @{
+                var index = 0;
+                foreach (var image in heroImages)
+                {
+                    var activeClass = index == 0 ? "active" : "";
+                    <div class="carousel-item @activeClass">
+                        <img src="@image.Url()" class="d-block w-100" alt="Hero Slide @index" />
+                    </div>
+                    index++;
+                }
+            }
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+}
+<section class="content">
+    @Model.Value("bodyText")
+</section>
